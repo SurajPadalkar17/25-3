@@ -174,30 +174,72 @@ exports.updateBookingStatus = asyncHandler(async (req, res) => {
 
   if (status === 'completed' && booking.user?.email) {
     const sendEmail = require('../utils/sendEmail');
+    const apiUrl = process.env.API_URL || `http://localhost:${process.env.PORT || 5000}`;
+    const reviewLink = `${apiUrl}/api/reviews/review-form?bookingId=${booking.id}&userId=${booking.user.id}&turfId=${booking.turf.id}`;
+
+    // Generate quick rating links for each star
+    const quickRatingUrl = (stars) =>
+      `${apiUrl}/api/reviews/quick?bookingId=${booking.id}&userId=${booking.user.id}&turfId=${booking.turf.id}&rating=${stars}&comment=`;
+
     const emailHtml = `
-      <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto;">
-        <h2>Thank you for playing at ${booking.turf?.name || 'our turf'}! 🏆</h2>
-        <p>Hi ${booking.user?.name || 'Player'},</p>
-        <p>We hope you had a great time during your booking on <strong>${new Date(booking.date).toDateString()}</strong>.</p>
-        <p>Your session has now been marked as completed.</p>
-        
-        <div style="margin: 30px 0; padding: 32px 24px; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb; text-align: center;">
-          <h3 style="margin-top: 0; color: #1f2937; font-size: 20px;">How was your experience?</h3>
-          <p style="color: #6b7280; font-size: 15px; margin-bottom: 24px;">Click the button below to rate your session and optional write a review. It only takes a few seconds!</p>
-          
-          <a href="${process.env.API_URL || 'http://localhost:5000'}/api/reviews/review-form?bookingId=${booking.id}&userId=${booking.user.id}&turfId=${booking.turf.id}" style="display: inline-block; background-color: #00d4aa; color: #fff; padding: 16px 36px; border-radius: 8px; font-size: 18px; font-weight: bold; text-decoration: none; box-shadow: 0 4px 6px rgba(0, 212, 170, 0.2);">
-            Rate Your Experience ⭐
-          </a>
+      <div style="font-family: 'Segoe UI', Roboto, -apple-system, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #059669, #065f46); padding: 32px 24px; text-align: center; border-radius: 12px 12px 0 0;">
+          <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">TurfBook ⚽</h1>
+          <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 14px;">Your session is complete!</p>
         </div>
-        
-        <p style="text-align: center; color: #6b7280; font-size: 14px;">Thank you and visit again!<br><strong>The TurfBook Team</strong></p>
+
+        <!-- Body -->
+        <div style="padding: 32px 24px; background: #ffffff;">
+          <h2 style="color: #0f172a; margin: 0 0 8px; font-size: 22px;">Thank you for playing! 🏆</h2>
+          <p style="color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+            Hi <strong>${booking.user?.name || 'Player'}</strong>, we hope you had an amazing time at
+            <strong>${booking.turf?.name || 'our turf'}</strong> on <strong>${new Date(booking.date).toDateString()}</strong>.
+          </p>
+
+          <!-- Quick Star Rating -->
+          <div style="margin: 28px 0; padding: 28px 24px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+            <p style="color: #0f172a; font-size: 18px; font-weight: 700; margin: 0 0 8px;">How was your experience?</p>
+            <p style="color: #64748b; font-size: 14px; margin: 0 0 20px; line-height: 1.5;">
+              Click a star to rate instantly — no forms, no hassle!
+            </p>
+
+            <!-- Clickable Stars -->
+            <div style="margin: 20px 0; display: flex; justify-content: center; gap: 8px;">
+              <a href="${quickRatingUrl(5)}" style="text-decoration: none; font-size: 48px; line-height: 1; transition: transform 0.2s;" title="Excellent - 5 stars">⭐</a>
+              <a href="${quickRatingUrl(4)}" style="text-decoration: none; font-size: 48px; line-height: 1; transition: transform 0.2s;" title="Good - 4 stars">⭐</a>
+              <a href="${quickRatingUrl(3)}" style="text-decoration: none; font-size: 48px; line-height: 1; transition: transform 0.2s;" title="Average - 3 stars">⭐</a>
+              <a href="${quickRatingUrl(2)}" style="text-decoration: none; font-size: 48px; line-height: 1; transition: transform 0.2s;" title="Poor - 2 stars">⭐</a>
+              <a href="${quickRatingUrl(1)}" style="text-decoration: none; font-size: 48px; line-height: 1; transition: transform 0.2s;" title="Terrible - 1 star">⭐</a>
+            </div>
+
+            <p style="color: #64748b; font-size: 12px; margin: 16px 0 0; line-height: 1.4;">
+              5 = Excellent &nbsp;•&nbsp; 4 = Good &nbsp;•&nbsp; 3 = Average &nbsp;•&nbsp; 2 = Poor &nbsp;•&nbsp; 1 = Terrible
+            </p>
+
+            <!-- Optional: Add detailed review -->
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+              <p style="color: #64748b; font-size: 13px; margin-bottom: 12px;">Want to add more details?</p>
+              <a href="${reviewLink}"
+                 style="display: inline-block; background: #ffffff; color: #059669; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1.5px solid #059669;"
+                 target="_blank">
+                Write a Review
+              </a>
+            </div>
+          </div>
+
+          <p style="text-align: center; color: #94a3b8; font-size: 13px; margin: 24px 0 0; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+            Thank you for choosing TurfBook! 🏟️<br/>
+            <strong style="color: #475569;">The TurfBook Team</strong>
+          </p>
+        </div>
       </div>
     `;
 
     // Fire & forget
     sendEmail({
       to: booking.user.email,
-      subject: `Thank you for visiting ${booking.turf?.name || 'TurfBook'}! Please leave a review.`,
+      subject: `⭐ How was your session at ${booking.turf?.name || 'TurfBook'}? Leave a quick review!`,
       html: emailHtml,
     }).catch(err => console.error("Completion email error:", err));
   }

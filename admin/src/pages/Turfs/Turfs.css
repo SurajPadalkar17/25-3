@@ -114,7 +114,12 @@
 .turf-card-actions .btn { flex: 1; justify-content: center; }
 
 /* Modal specifics */
-.turf-modal { max-width: 700px; }
+.turf-modal {
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+}
 
 .chip-grid {
   display: flex;

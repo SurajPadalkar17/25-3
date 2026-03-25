@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   user_id    UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   turf_id    UUID NOT NULL REFERENCES turfs(id) ON DELETE CASCADE,
   rating     INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-  comment    TEXT NOT NULL,
+  comment    TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(user_id, turf_id)

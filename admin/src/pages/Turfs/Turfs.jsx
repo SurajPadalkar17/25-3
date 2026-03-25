@@ -1,29 +1,6 @@
 import { useState, useEffect } from 'react';
 import * as turfService from '../../services/turfService';
-import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
 import './Turfs.css';
-
-// Fix for default marker icon in react-leaflet
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
-function LocationPicker({ position, setPosition, fetchAddressFromCoords }) {
-  useMapEvents({
-    click(e) {
-      setPosition([e.latlng.lat, e.latlng.lng]);
-      if (fetchAddressFromCoords) {
-        fetchAddressFromCoords(e.latlng.lat, e.latlng.lng);
-      }
-    },
-  });
-  return position ? <Marker position={position} /> : null;
-}
 
 const SPORT_TYPES = ['cricket', 'football', 'badminton', 'tennis', 'basketball', 'volleyball', 'hockey', 'multi-sport'];
 const SURFACE_TYPES = ['natural-grass', 'artificial-turf', 'indoor-court', 'clay', 'synthetic'];
@@ -51,7 +28,6 @@ function Turfs() {
   const [form, setForm] = useState({ ...emptyForm });
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState(null);
-  const [mapPosition, setMapPosition] = useState([20.5937, 78.9629]); // Default to India center
 
   useEffect(() => { loadTurfs(); }, []);
 
@@ -75,7 +51,6 @@ function Turfs() {
   const openCreate = () => {
     setEditId(null);
     setForm({ ...emptyForm, address: { ...emptyForm.address }, location: { ...emptyForm.location }, dimensions: { ...emptyForm.dimensions }, operatingHours: { ...emptyForm.operatingHours }, images: [''], sportTypes: [], amenities: [] });
-    setMapPosition([20.5937, 78.9629]);
     setShowModal(true);
   };
 
@@ -98,40 +73,7 @@ function Turfs() {
       razorpayKeyId: turf.razorpayKeyId || '',
       razorpayKeySecret: turf.razorpayKeySecret || '',
     });
-    if (turf.location?.coordinates && turf.location.coordinates.length === 2 && (turf.location.coordinates[0] !== 0 || turf.location.coordinates[1] !== 0)) {
-       setMapPosition([turf.location.coordinates[1], turf.location.coordinates[0]]);
-    } else {
-       setMapPosition([20.5937, 78.9629]);
-    }
     setShowModal(true);
-  };
-
-  const fetchAddressFromCoords = async (lat, lng) => {
-    try {
-      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
-      const data = await response.json();
-      if (data && data.address) {
-        setForm(prev => ({
-          ...prev,
-          address: {
-            street: data.address.road || data.address.suburb || data.address.neighbourhood || '',
-            city: data.address.city || data.address.town || data.address.county || '',
-            state: data.address.state || '',
-            pincode: data.address.postcode || prev.address.pincode
-          }
-        }));
-      }
-    } catch (error) {
-      console.error("Error fetching address:", error);
-    }
-  };
-
-  const handleMapPositionChange = (pos) => {
-    setMapPosition(pos);
-    setForm(prev => ({
-      ...prev,
-      location: { ...prev.location, coordinates: [pos[1], pos[0]] } // Save as [lng, lat]
-    }));
   };
 
   const geocodeAddress = async (addressStr) => {
@@ -347,21 +289,6 @@ function Turfs() {
                   <div className="form-group">
                     <label>Price Per Hour (₹) *</label>
                     <input type="number" className="input" value={form.pricePerHour} onChange={(e) => setForm({ ...form, pricePerHour: e.target.value })} required min={0} placeholder="1500" />
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group" style={{ flex: '1 1 100%' }}>
-                    <label>Select Location on Map (Click to set pin) *</label>
-                    <div style={{ height: '300px', width: '100%', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--color-border)' }}>
-                      <MapContainer center={mapPosition} zoom={13} style={{ height: '100%', width: '100%' }}>
-                        <TileLayer
-                          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        />
-                        <LocationPicker position={mapPosition} setPosition={handleMapPositionChange} fetchAddressFromCoords={fetchAddressFromCoords} />
-                      </MapContainer>
-                    </div>
                   </div>
                 </div>
 

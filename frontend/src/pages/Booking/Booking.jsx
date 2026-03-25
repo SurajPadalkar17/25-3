@@ -26,18 +26,18 @@ function Booking() {
   if (success) {
     return (
       <div className="container" style={{ padding: '80px 0', textAlign: 'center' }}>
-        <div style={{ maxWidth: 480, margin: '0 auto', background: 'var(--color-card)', borderRadius: 20, padding: '48px 36px', boxShadow: '0 8px 40px rgba(0,0,0,0.12)' }}>
+        <div style={{ maxWidth: 480, margin: '0 auto', background: '#ffffff', borderRadius: 20, padding: '48px 36px', boxShadow: '0 8px 40px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0' }}>
           <div style={{ fontSize: 64, marginBottom: 16 }}>🎉</div>
-          <h2 style={{ color: 'var(--color-primary)', marginBottom: 8 }}>Booking Confirmed!</h2>
-          <p style={{ color: 'var(--color-text-secondary)', marginBottom: 24 }}>
+          <h2 style={{ color: '#059669', marginBottom: 8 }}>Booking Confirmed!</h2>
+          <p style={{ color: '#475569', marginBottom: 24 }}>
             A confirmation email has been sent to <strong>{user.email}</strong>
           </p>
-          <div style={{ background: 'var(--color-background)', borderRadius: 12, padding: '20px 24px', marginBottom: 24 }}>
-            <p style={{ fontSize: 13, color: 'var(--color-text-secondary)', marginBottom: 6 }}>Your Booking Code</p>
-            <p style={{ fontSize: 28, fontWeight: 800, letterSpacing: 4, color: 'var(--color-primary)', fontFamily: 'monospace' }}>{success.bookingCode}</p>
-            <p style={{ fontSize: 13, color: 'var(--color-text-secondary)', marginTop: 6 }}>Show this at the entrance</p>
+          <div style={{ background: '#f8fafc', borderRadius: 12, padding: '20px 24px', marginBottom: 24, border: '1px solid #e2e8f0' }}>
+            <p style={{ fontSize: 13, color: '#64748b', marginBottom: 6 }}>Your Booking Code</p>
+            <p style={{ fontSize: 28, fontWeight: 800, letterSpacing: 4, color: '#059669', fontFamily: 'monospace' }}>{success.bookingCode}</p>
+            <p style={{ fontSize: 13, color: '#64748b', marginTop: 6 }}>Show this at the entrance</p>
           </div>
-          <p style={{ fontWeight: 600, fontSize: 18, marginBottom: 24 }}>
+          <p style={{ fontWeight: 600, fontSize: 18, marginBottom: 24, color: '#0f172a' }}>
             {success.turfName} — {formatPrice(success.amount)} paid ✅
           </p>
           <button className={styles.payBtn} onClick={() => navigate('/dashboard')}>

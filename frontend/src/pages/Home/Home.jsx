@@ -69,6 +69,29 @@ function Home() {
         </div>
       </section>
 
+      {/* How It Works */}
+      <section className={styles.howItWorks}>
+        <div className="container">
+          <div className={styles.sectionHeader} style={{ justifyContent: 'center' }}>
+            <h2 className={styles.sectionTitle}>How It Works</h2>
+          </div>
+          <div className={styles.stepsGrid}>
+            {[
+              { num: '1', icon: '🔍', title: 'Search & Discover', desc: 'Browse turfs by city, sport type, or use your live location to find venues near you.' },
+              { num: '2', icon: '📅', title: 'Pick a Slot & Book', desc: 'Choose your preferred date and time slot. See real-time availability and book instantly.' },
+              { num: '3', icon: '⚡', title: 'Pay & Play', desc: 'Complete secure payment via Razorpay. Get instant confirmation and show up to play!' },
+            ].map((step) => (
+              <div key={step.num} className={styles.step}>
+                <span className={styles.stepNumber}>{step.num}</span>
+                <span className={styles.stepIcon}>{step.icon}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Sports Categories */}
       <section className={styles.section}>
         <div className="container">

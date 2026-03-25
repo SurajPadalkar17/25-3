@@ -14,18 +14,19 @@
   padding: 10px 20px;
   border: none;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary), #0066cc);
+  background: linear-gradient(135deg, var(--color-primary), #0284c7);
   color: white;
   font-size: var(--font-sm);
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
   width: fit-content;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
 }
 
 .nearbyBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
 }
 
 .nearbyBtn:disabled {
@@ -43,7 +44,7 @@
   padding: 8px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   color: var(--color-text);
   font-size: var(--font-sm);
   cursor: pointer;
@@ -56,13 +57,13 @@
   padding: 8px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   color: var(--color-text);
   font-size: var(--font-sm);
   outline: none;
 }
 
-.sortSelect option { background: var(--color-bg-secondary); }
+.sortSelect option { background: #ffffff; }
 
 .layout {
   display: flex;
@@ -108,7 +109,7 @@
   height: 40px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   color: var(--color-text);
   font-size: var(--font-sm);
   cursor: pointer;
@@ -119,7 +120,7 @@
 
 .activePage {
   background: var(--color-primary);
-  color: var(--color-bg);
+  color: #ffffff;
   border-color: var(--color-primary);
 }
 
@@ -176,20 +177,21 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  backdrop-filter: blur(4px);
 }
 
 .modal {
-  background: var(--color-bg);
+  background: #ffffff;
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   max-width: 400px;
   width: 90%;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-xl);
 }
 
 .modal h3 {
@@ -209,7 +211,7 @@
   padding: 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-input);
   color: var(--color-text);
   font-size: var(--font-md);
   margin-bottom: var(--space-lg);
@@ -237,20 +239,21 @@
 }
 
 .cancelBtn {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
 
 .cancelBtn:hover {
-  background: var(--color-border);
+  background: var(--color-surface-hover);
 }
 
 .confirmBtn {
   background: var(--color-primary);
   color: white;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
 }
 
 .confirmBtn:hover {
-  opacity: 0.9;
+  background: var(--color-primary-hover);
 }

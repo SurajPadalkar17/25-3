@@ -23,6 +23,7 @@ function TurfDetail() {
   
   // Review form state
   const [rating, setRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
   const [reviewError, setReviewError] = useState('');
@@ -94,6 +95,9 @@ function TurfDetail() {
     }
     navigate(`/booking/${id}`);
   };
+
+  // Star rating labels
+  const starLabels = ['Terrible', 'Poor', 'Average', 'Good', 'Excellent'];
 
   if (loading) {
     return (
@@ -181,22 +185,30 @@ function TurfDetail() {
             <h3>Reviews ({reviews.length})</h3>
 
             {user && (
-              <div style={{ background: 'var(--color-card)', padding: '24px', borderRadius: '16px', marginBottom: '32px', border: '1px solid var(--color-border)' }}>
-                <h4 style={{ marginBottom: '16px', fontSize: '1.1rem' }}>Write a Review</h4>
-                {reviewError && <p style={{ color: '#ff4d4f', fontSize: '0.9rem', marginBottom: '12px' }}>{reviewError}</p>}
+              <div className={styles.reviewForm}>
+                <h4 className={styles.reviewFormTitle}>Write a Review</h4>
+                {reviewError && <p className={styles.reviewError}>{reviewError}</p>}
                 
                 <form onSubmit={handleReviewSubmit}>
-                  <div style={{ marginBottom: '16px' }}>
-                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--color-text-secondary)' }}>
-                      Rating: <strong style={{ color: 'var(--color-primary)' }}>{rating} Stars</strong>
-                    </label>
-                    <input 
-                      type="range" 
-                      min="1" max="5" 
-                      value={rating} 
-                      onChange={(e) => setRating(Number(e.target.value))} 
-                      style={{ width: '100%', maxWidth: '240px', accentColor: 'var(--color-primary)' }}
-                    />
+                  <div style={{ marginBottom: '8px' }}>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
+                      {starLabels[(hoverRating || rating) - 1]}
+                    </span>
+                  </div>
+                  <div className={styles.starRating}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        key={star}
+                        type="button"
+                        className={`${styles.starBtn} ${star <= (hoverRating || rating) ? styles.starActive : styles.starInactive}`}
+                        onClick={() => setRating(star)}
+                        onMouseEnter={() => setHoverRating(star)}
+                        onMouseLeave={() => setHoverRating(0)}
+                        aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                      >
+                        ★
+                      </button>
+                    ))}
                   </div>
                   
                   <textarea 
@@ -205,13 +217,13 @@ function TurfDetail() {
                     placeholder="Share your experience at this turf..."
                     rows={3}
                     required
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-background)', color: 'var(--color-text)', marginBottom: '16px', fontFamily: 'inherit', resize: 'vertical' }}
+                    className={styles.reviewTextarea}
                   />
                   
                   <button 
                     type="submit" 
                     disabled={submittingReview || !comment.trim()}
-                    style={{ background: 'var(--color-primary)', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, opacity: submittingReview || !comment.trim() ? 0.6 : 1 }}
+                    className={styles.reviewSubmitBtn}
                   >
                     {submittingReview ? 'Submitting...' : 'Submit Review'}
                   </button>

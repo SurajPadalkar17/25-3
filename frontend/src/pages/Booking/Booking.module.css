@@ -4,6 +4,7 @@
   font-size: var(--font-2xl);
   font-weight: 700;
   margin-bottom: var(--space-xl);
+  color: var(--color-text);
 }
 
 .layout {
@@ -20,10 +21,11 @@
 }
 
 .card {
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
 }
 
 .card h3 {
@@ -33,7 +35,7 @@
   color: var(--color-text-secondary);
 }
 
-.turfName { font-size: var(--font-lg); font-weight: 600; }
+.turfName { font-size: var(--font-lg); font-weight: 600; color: var(--color-text); }
 
 .turfAddr {
   font-size: var(--font-sm);
@@ -114,18 +116,20 @@
 /* Summary */
 .summaryCard {
   width: 340px;
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   position: sticky;
   top: calc(var(--navbar-height) + var(--space-lg));
   flex-shrink: 0;
+  box-shadow: var(--shadow-md);
 }
 
 .summaryCard h3 {
   font-size: var(--font-lg);
   margin-bottom: var(--space-md);
+  color: var(--color-text);
 }
 
 .totalRow { border-bottom: none; padding-top: var(--space-md); }
@@ -146,7 +150,7 @@
   width: 100%;
   padding: 14px;
   background: var(--color-primary);
-  color: var(--color-bg);
+  color: #ffffff;
   font-weight: 700;
   font-size: var(--font-base);
   border: none;
@@ -154,9 +158,13 @@
   cursor: pointer;
   transition: all var(--transition-fast);
   margin-top: var(--space-md);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
 }
 
-.payBtn:hover:not(:disabled) { background: var(--color-primary-hover); }
+.payBtn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
 .payBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .secure {
@@ -169,7 +177,7 @@
 .backBtn {
   padding: 10px 24px;
   background: var(--color-primary);
-  color: var(--color-bg);
+  color: #ffffff;
   font-weight: 600;
   border: none;
   border-radius: var(--radius-md);

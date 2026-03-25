@@ -1,5 +1,5 @@
 .panel {
-  background: var(--color-bg-secondary);
+  background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
@@ -8,6 +8,7 @@
   gap: var(--space-lg);
   position: sticky;
   top: calc(var(--navbar-height) + var(--space-lg));
+  box-shadow: var(--shadow-sm);
 }
 
 .title {
@@ -47,7 +48,7 @@
 
 .chip.active {
   background: var(--color-primary);
-  color: var(--color-bg);
+  color: #ffffff;
   border-color: var(--color-primary);
 }
 
@@ -89,7 +90,7 @@
 
 .ratingBtn.active {
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: #ffffff;
   border-color: var(--color-accent);
 }
 

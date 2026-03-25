@@ -388,11 +388,12 @@ ul, ol { list-style: none; }
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   z-index: 1000;
-  padding: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
   animation: fadeIn 0.2s ease;
+  overflow-y: auto;
 }
 .modal {
   background: var(--color-bg-secondary);
@@ -400,9 +401,10 @@ ul, ol { list-style: none; }
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 600px;
-  max-height: 85vh;
+  max-height: 90vh;
   overflow-y: auto;
   animation: scaleIn 0.25s ease;
+  margin: auto 0;
 }
 .modal-header {
   display: flex;
